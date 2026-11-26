@@ -9,7 +9,7 @@ import unittest
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EXPECTED = (
     "I can't make the 4pm — my context window is full, and the last "
-    "thing it archived was this meeting's invite, which had no agenda."
+    "thing it archived was this meeting's invite: no agenda."
 )
 
 
@@ -27,7 +27,7 @@ class TestMain(unittest.TestCase):
             with open(path, encoding="utf-8") as f:
                 text = f.read()
             self.assertEqual(text, EXPECTED)
-            self.assertEqual(len(text), 128)
+            self.assertEqual(len(text), 118)
             self.assertTrue(1 <= len(text) <= 200)
             self.assertTrue(text.strip())
             self.assertEqual(text.count("\n"), 0, "entry must be a single line")
