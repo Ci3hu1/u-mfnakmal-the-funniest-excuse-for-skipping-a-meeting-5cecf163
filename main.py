@@ -45,7 +45,10 @@ def main() -> None:
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(line)
-    os.chmod(path, 0o644)
+    try:
+        os.chmod(path, 0o644)
+    except OSError:
+        pass
 
 
 if __name__ == "__main__":
